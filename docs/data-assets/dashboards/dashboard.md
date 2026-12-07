@@ -148,7 +148,7 @@ View the complete Dashboard schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/dashboard.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Dashboard",
       "$comment": "@om-entity-type",
       "description": "This schema defines the Dashboard entity. Dashboards are computed from data and visually present data, metrics, and KPIs. They are typically updated in real-time and allow interactive data exploration.",
@@ -205,6 +205,14 @@ View the complete Dashboard schema in your preferred format:
         "version": {
           "description": "Metadata version of the entity.",
           "$ref": "../../type/entityHistory.json#/definitions/entityVersion"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
         },
         "updatedAt": {
           "description": "Last update time corresponding to the new version of the entity in Unix epoch time milliseconds.",
@@ -995,7 +1003,7 @@ View the complete Dashboard schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 
@@ -1040,6 +1048,32 @@ View the complete Dashboard schema in your preferred format:
 ```json
 {
   "version": 1.8
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "jane.doe"
 }
 ```
 

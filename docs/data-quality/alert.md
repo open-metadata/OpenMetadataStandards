@@ -137,7 +137,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/events/eventSubscription.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "EventSubscription",
       "description": "This schema defines the EventSubscription entity. An Event Subscription has trigger, filters and Subscription",
       "type": "object",

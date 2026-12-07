@@ -27,6 +27,7 @@ Ingestion types include:
 - **DBT Ingestion**: Ingest dbt models and lineage
 - **Application Ingestion**: Application-specific metadata ingestion
 - **Policy Agent**: Pipeline of type `policyAgent`
+- **Reverse Metadata**: Apply a set of operations on a service (pipeline of type `reverseMetadata`)
 
 ## Hierarchy
 
@@ -143,7 +144,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/services/ingestionPipelines/ingestionPipeline.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "IngestionPipeline",
       "description": "Ingestion Pipeline Config is used to set up a DAG and deploy. This entity is used to setup metadata/quality pipelines on Apache Airflow.",
       "type": "object",
@@ -167,7 +168,8 @@ graph TD
             "elasticSearchReindex",
             "dbt",
             "application",
-            "policyAgent"
+            "policyAgent",
+            "reverseMetadata"
           ]
         },
         "pipelineStatus": {
@@ -215,6 +217,10 @@ graph TD
             "metadata": {
               "description": "Metadata for the pipeline status.",
               "$ref": "../../../type/basic.json#/definitions/map"
+            },
+            "triggeredBy": {
+              "description": "User who triggered the run on demand, when known. Not set for scheduled runs.",
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -586,6 +592,12 @@ graph TD
         rdfs:domain om-ingestion:PipelineStatus ;
         rdfs:range xsd:string .
 
+    om-ingestion:triggeredBy a owl:DatatypeProperty ;
+        rdfs:label "triggered by" ;
+        rdfs:comment "User who triggered the run on demand, when known. Not set for scheduled runs" ;
+        rdfs:domain om-ingestion:PipelineStatus ;
+        rdfs:range xsd:string .
+
     om-ingestion:pipelineState a owl:ObjectProperty ;
         rdfs:label "pipeline state" ;
         rdfs:comment "State of the pipeline run" ;
@@ -671,6 +683,10 @@ graph TD
     om-ingestion:PolicyAgent a om-ingestion:PipelineType ;
         rdfs:label "Policy Agent" ;
         skos:definition "Pipeline of type policyAgent" .
+
+    om-ingestion:ReverseMetadata a om-ingestion:PipelineType ;
+        rdfs:label "Reverse Metadata" ;
+        skos:definition "Pipeline of type reverseMetadata, which applies a set of operations on a service" .
 
     # Pipeline State Individuals
     om-ingestion:Queued a om-ingestion:PipelineState ;
@@ -1083,28 +1099,31 @@ Execute data quality tests:
 
 | Type | Description | Frequency | Output |
 |------|-------------|-----------|--------|
-| **metadata** | Extracts schema, tables, columns, relationships | Daily | Database, Table, Column entities |
-| **usage** | Extracts query logs and access patterns | Hourly | Usage statistics, popular queries |
-| **lineage** | Extracts data lineage from queries/ETL | Daily | Lineage edges between entities |
-| **profiler** | Collects data profiles and statistics | Weekly | Data profiles, column statistics |
-| **TestSuite** | Executes data quality tests | Multiple times daily | Test results |
-| **dbt** | Ingests dbt models and lineage | Daily after dbt runs | DBT models, tests, lineage |
-| **autoClassification** | Automatically classifies data assets | As needed | Classification tags |
-| **dataInsight** | Generates data insights and analytics | As needed | Data insight reports |
-| **elasticSearchReindex** | Reindexes metadata in ElasticSearch | As needed | Updated search indexes |
-| **application** | Application-specific metadata ingestion | As needed | Application-specific output |
-| **policyAgent** | Policy agent pipeline | As needed | Not specified in the schema |
+| `metadata` | Extracts schema, tables, columns, relationships | Daily | Database, Table, Column entities |
+| `usage` | Extracts query logs and access patterns | Hourly | Usage statistics, popular queries |
+| `lineage` | Extracts data lineage from queries/ETL | Daily | Lineage edges between entities |
+| `profiler` | Collects data profiles and statistics | Weekly | Data profiles, column statistics |
+| `TestSuite` | Executes data quality tests | Multiple times daily | Test results |
+| `dbt` | Ingests dbt models and lineage | Daily after dbt runs | DBT models, tests, lineage |
+| `autoClassification` | Automatically classifies data assets | As needed | Classification tags |
+| `dataInsight` | Generates data insights and analytics | As needed | Data insight reports |
+| `elasticSearchReindex` | Reindexes metadata in ElasticSearch | As needed | Updated search indexes |
+| `application` | Application-specific metadata ingestion | As needed | Application-specific output |
+| `policyAgent` | Policy agent pipeline | As needed | Not specified in the schema |
+| `reverseMetadata` | Applies a set of operations on a service (reverse ingestion) | As needed | Not specified in the schema |
 
 ## Pipeline States
 
 | State | Description | Actions |
 |-------|-------------|---------|
-| **queued** | Pipeline is waiting to execute | Monitor queue |
-| **running** | Pipeline is currently executing | Monitor progress |
-| **success** | Pipeline completed successfully | Review metrics |
-| **failed** | Pipeline encountered errors | Check logs, retry |
-| **partialSuccess** | Pipeline completed with some errors | Review warnings |
-| **stopped** | Pipeline run was stopped | Review logs, rerun if needed |
+| `queued` | Pipeline is waiting to execute | Monitor queue |
+| `running` | Pipeline is currently executing | Monitor progress |
+| `success` | Pipeline completed successfully | Review metrics |
+| `failed` | Pipeline encountered errors | Check logs, retry |
+| `partialSuccess` | Pipeline completed with some errors | Review warnings |
+| `stopped` | Pipeline run was stopped | Review logs, rerun if needed |
+
+Each status record also carries an optional `triggeredBy` string: the user who triggered the run on demand, when known. It is not set for scheduled runs.
 
 ## Airflow Configuration
 

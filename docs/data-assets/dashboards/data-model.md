@@ -163,7 +163,7 @@ View the complete DataModel schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/dashboardDataModel.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "DashboardDataModel",
       "description": "Dashboard Data Model entity definition. Data models are the schemas used to build dashboards, charts, or other data assets.",
       "type": "object",
@@ -197,7 +197,10 @@ View the complete DataModel schema in your preferred format:
             "ThoughtSpotDataModel",
             "SapS4HanaCdsView",
             "SsrsDataModel",
-            "OmniDataModel"
+            "RillModel",
+            "RillMetricsView",
+            "OmniDataModel",
+            "HexDataModel"
           ]
         }
       },
@@ -226,6 +229,14 @@ View the complete DataModel schema in your preferred format:
         "version": {
           "description": "Metadata version of the entity.",
           "$ref": "../../type/entityHistory.json#/definitions/entityVersion"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
         },
         "updatedAt": {
           "description": "Last update time corresponding to the new version of the entity in Unix epoch time milliseconds.",
@@ -451,7 +462,10 @@ View the complete DataModel schema in your preferred format:
             om:DataModelType_ThoughtSpotDataModel
             om:DataModelType_SapS4HanaCdsView
             om:DataModelType_SsrsDataModel
+            om:DataModelType_RillModel
+            om:DataModelType_RillMetricsView
             om:DataModelType_OmniDataModel
+            om:DataModelType_HexDataModel
         ) .
 
     # Example Instance
@@ -731,7 +745,10 @@ View the complete DataModel schema in your preferred format:
 - `ThoughtSpotDataModel` - ThoughtSpot data model
 - `SapS4HanaCdsView` - SAP S/4HANA CDS view
 - `SsrsDataModel` - SSRS data model
+- `RillModel` - Rill model
+- `RillMetricsView` - Rill metrics view
 - `OmniDataModel` - Omni data model
+- `HexDataModel` - Hex data model
 
 ```json
 {
@@ -1032,6 +1049,32 @@ View the complete DataModel schema in your preferred format:
 
 ---
 
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "jane.doe"
+}
+```
+
+---
+
 #### `updatedAt` (timestamp)
 **Type**: `number`
 **Required**: No
@@ -1111,7 +1154,7 @@ View the complete DataModel schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 

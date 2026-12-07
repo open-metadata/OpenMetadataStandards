@@ -150,7 +150,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/table.json#/definitions/column",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Column",
       "description": "This schema defines the type for a column in a table.",
       "type": "object",
@@ -379,6 +379,9 @@ graph TD
                 }
               },
               "additionalProperties": false
+            },
+            "executionSource": {
+              "$ref": "../../type/tableExecutionSource.json"
             }
           },
           "required": ["name", "timestamp"],
@@ -918,10 +921,10 @@ Column-level constraints define rules that apply to individual columns:
 
 | Constraint | Description | Example |
 |------------|-------------|---------|
-| **NULL** | Column allows NULL values | Default for most columns |
-| **NOT_NULL** | Column cannot be NULL | Required fields |
-| **UNIQUE** | All values must be unique | Email addresses |
-| **PRIMARY_KEY** | Uniquely identifies rows | Customer ID |
+| `NULL` | Column allows NULL values | Default for most columns |
+| `NOT_NULL` | Column cannot be NULL | Required fields |
+| `UNIQUE` | All values must be unique | Email addresses |
+| `PRIMARY_KEY` | Uniquely identifies rows | Customer ID |
 
 **Note:** Foreign key constraints are defined at the table level using `tableConstraints`, not as column-level constraints.
 
@@ -951,6 +954,8 @@ Column profiles provide statistical insights:
   }
 }
 ```
+
+A column profile can also carry an optional `executionSource` (`TableExecutionSource`): the physical table that was profiled, with `databaseName`, `schemaName`, `tableName` (all required) and an optional `shardDate`.
 
 ## Column-Level Lineage
 

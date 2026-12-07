@@ -87,7 +87,7 @@ View the complete TestDefinition schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/tests/testDefinition.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "TestDefinition",
       "description": "Test Definition is a type of test using which test cases are created to capture data quality tests against data entities.",
       "type": "object",

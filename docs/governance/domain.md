@@ -11,7 +11,7 @@ Domains provide a way to organize data assets by business domains, enabling bett
 ```json
 {
   "$id": "https://open-metadata.org/schema/entity/domains/domain.json",
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Domain",
   "description": "A `Domain` is a bounded context that is aligned with a Business Unit or a function within an organization.",
   "type": "object",

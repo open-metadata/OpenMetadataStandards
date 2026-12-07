@@ -5,6 +5,10 @@ description: Complete component-level breakdown of API, schema, ingestion and UI
 
 # Breaking Changes: 1.13 → 2.0
 
+!!! info "Upgrading from 2.0 to 2.1"
+    For the schema changes between OpenMetadata 2.0 and 2.1, including the move to JSON Schema
+    2020-12, see the [2.1 Schema Change Inventory](../reference/schema-changes-2.1.md).
+
 **Everything that changes behaviour when you move from the 1.13 line to 2.0.0 — broken out by component.**
 
 OpenMetadata 2.0 is a major release. It retires the thread-backed collaboration model, replaces the

@@ -179,7 +179,7 @@ View the complete Role schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/teams/role.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Role",
       "description": "A `Role` is a collection of `Policies` that provides access control. A user or a team can be assigned one or multiple roles that provide privileges to a user and members of a team to perform the job function.",
       "javaType": "org.openmetadata.schema.entity.teams.Role",
@@ -218,6 +218,14 @@ View the complete Role schema in your preferred format:
         },
         "updatedBy": {
           "description": "User who made the update.",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
           "type": "string"
         },
         "impersonatedBy": {
@@ -873,6 +881,32 @@ View the complete Role schema in your preferred format:
 ```json
 {
   "updatedBy": "admin"
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "admin"
 }
 ```
 

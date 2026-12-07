@@ -111,7 +111,7 @@ View the complete DatabaseSchema schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/databaseSchema.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Database Schema",
       "$comment": "@om-entity-type",
       "description": "This schema defines the Database Schema entity. A `Database Schema` is collection of tables, views, stored procedures, and other database objects.",
@@ -149,6 +149,14 @@ View the complete DatabaseSchema schema in your preferred format:
         "version": {
           "description": "Metadata version of the entity.",
           "$ref": "../../type/entityHistory.json#/definitions/entityVersion"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
         },
         "updatedAt": {
           "description": "Last update time corresponding to the new version of the entity in Unix epoch time milliseconds.",
@@ -270,10 +278,6 @@ View the complete DatabaseSchema schema in your preferred format:
             },
             "samplingMethodType": {
               "$ref": "./table.json#/definitions/samplingMethodType"
-            },
-            "sampleDataStorageConfig": {
-              "title": "Storage Config for Sample Data",
-              "$ref": "../services/connections/connectionBasicType.json#/definitions/sampleDataStorageConfig"
             },
             "randomizedSample": {
               "description": "Whether to randomize the sample data or not.",
@@ -418,6 +422,18 @@ View the complete DatabaseSchema schema in your preferred format:
         rdfs:range xsd:decimal ;
         rdfs:label "version" ;
         rdfs:comment "Metadata version of the entity." .
+
+    om:createdAt a owl:DatatypeProperty ;
+        rdfs:domain om:DatabaseSchema ;
+        rdfs:range xsd:long ;
+        rdfs:label "createdAt" ;
+        rdfs:comment "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata." .
+
+    om:createdBy a owl:DatatypeProperty ;
+        rdfs:domain om:DatabaseSchema ;
+        rdfs:range xsd:string ;
+        rdfs:label "createdBy" ;
+        rdfs:comment "User or Bot who created this entity in OpenMetadata." .
 
     om:updatedAt a owl:DatatypeProperty ;
         rdfs:domain om:DatabaseSchema ;
@@ -570,6 +586,14 @@ View the complete DatabaseSchema schema in your preferred format:
         "version": {
           "@id": "om:version",
           "@type": "xsd:decimal"
+        },
+        "createdAt": {
+          "@id": "om:createdAt",
+          "@type": "xsd:long"
+        },
+        "createdBy": {
+          "@id": "om:createdBy",
+          "@type": "xsd:string"
         },
         "updatedAt": {
           "@id": "om:updatedAt",
@@ -1003,6 +1027,32 @@ View the complete DatabaseSchema schema in your preferred format:
 ```json
 {
   "version": 1.3
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "jane.doe"
 }
 ```
 

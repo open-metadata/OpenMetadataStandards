@@ -154,7 +154,7 @@ View the complete ML Model schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/mlmodel.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "MlModel",
       "description": "This schema defines the Model entity. `Machine Learning Models` are algorithms trained on data to find patterns or make predictions.",
       "type": "object",
@@ -364,6 +364,14 @@ View the complete ML Model schema in your preferred format:
         "version": {
           "description": "Metadata version of the entity.",
           "$ref": "../../type/entityHistory.json#/definitions/entityVersion"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
         },
         "updatedAt": {
           "description": "Last update time corresponding to the new version of the entity in Unix epoch time milliseconds.",
@@ -715,7 +723,7 @@ View the complete ML Model schema in your preferred format:
         {
           "@type": "MlFeature",
           "name": "recency",
-          "dataType": "integer",
+          "dataType": "numerical",
           "description": "Days since last purchase",
           "featureSources": [
             {
@@ -727,13 +735,13 @@ View the complete ML Model schema in your preferred format:
         {
           "@type": "MlFeature",
           "name": "frequency",
-          "dataType": "integer",
+          "dataType": "numerical",
           "description": "Number of purchases in last 90 days"
         },
         {
           "@type": "MlFeature",
           "name": "monetary",
-          "dataType": "float",
+          "dataType": "numerical",
           "description": "Total spend in last 90 days"
         }
       ],
@@ -918,6 +926,22 @@ View the complete ML Model schema in your preferred format:
 | `featureSources` | FeatureSource[] | No | Source columns/tables for this feature |
 | `featureAlgorithm` | string | No | Algorithm used to compute feature |
 | `tags` | TagLabel[] | No | Tags applied to feature |
+
+**`dataType` allowed values**:
+
+- `numerical` - Numerical feature
+- `categorical` - Categorical feature
+
+**FeatureSource `dataType` allowed values**:
+
+- `integer` - Integer values
+- `number` - Numeric values
+- `string` - String values
+- `array` - Array values
+- `date` - Date values
+- `timestamp` - Timestamp values
+- `object` - Object values
+- `boolean` - Boolean values
 
 **Example**:
 
@@ -1325,7 +1349,7 @@ View the complete ML Model schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 
@@ -1374,6 +1398,32 @@ View the complete ML Model schema in your preferred format:
 ```json
 {
   "version": 3.1
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "jane.doe"
 }
 ```
 
@@ -2001,7 +2051,7 @@ Content-Type: application/json
   "mlFeatures": [
     {
       "name": "recency",
-      "dataType": "integer",
+      "dataType": "numerical",
       "description": "Days since last purchase",
       "featureSources": [
         {"name": "customer_activity", "dataType": "integer"}
@@ -2009,7 +2059,7 @@ Content-Type: application/json
     },
     {
       "name": "frequency",
-      "dataType": "integer",
+      "dataType": "numerical",
       "description": "Purchase frequency"
     },
     {

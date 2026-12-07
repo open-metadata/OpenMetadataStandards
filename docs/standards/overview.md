@@ -7,7 +7,7 @@ OpenMetadata Standards builds on established open standards and industry best pr
 
 ### JSON Schema Version
 
-OpenMetadata schemas use **JSON Schema Draft-07** as the primary version, with migration to **Draft 2020-12** in progress.
+OpenMetadata schemas use **JSON Schema draft 2020-12**. Schemas before OpenMetadata 2.1 used draft-07.
 
 **Key features used:**
 
@@ -24,7 +24,7 @@ OpenMetadata schemas use **JSON Schema Draft-07** as the primary version, with m
 
 ```json
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://open-metadata.org/schema/entity/data/table.json",
   "title": "Table",
   "description": "Schema for database table entity",
@@ -32,6 +32,17 @@ OpenMetadata schemas use **JSON Schema Draft-07** as the primary version, with m
   "properties": {
     "id": {
       "$ref": "../../type/basic.json#/definitions/uuid"
+    },
+    "tableSharding": {
+      "$ref": "../../type/tableSharding.json"
+    },
+    "createdAt": {
+      "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+      "$ref": "../../type/basic.json#/definitions/timestamp"
+    },
+    "createdBy": {
+      "description": "User or Bot who created this entity in OpenMetadata.",
+      "type": "string"
     }
   },
   "required": ["id", "name"]

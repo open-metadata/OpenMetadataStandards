@@ -1,7 +1,7 @@
 
 # JSON Schemas Overview
 
-OpenMetadata Standards 2.0 provides 911 JSON schemas organized into logical categories. These schemas define the structure and validation rules for all metadata in the OpenMetadata ecosystem.
+OpenMetadata Standards 2.1 provides 1140 JSON schemas organized into logical categories. These schemas define the structure and validation rules for all metadata in the OpenMetadata ecosystem.
 
 ## Schema Categories
 
@@ -216,7 +216,7 @@ All schemas include version information:
 
 ```json
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": "1.2.0"
 }
 ```

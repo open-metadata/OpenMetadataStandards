@@ -100,7 +100,7 @@ View the complete Persona schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/teams/persona.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Persona",
       "description": "This schema defines the Persona entity. A `Persona` is a job function associated with a user. An Example, Data Engineer or Data Consumer is a Persona of a user in Metadata world.",
       "type": "object",
@@ -150,6 +150,12 @@ View the complete Persona schema in your preferred format:
           "description": "Users that are assigned a persona.",
           "$ref": "../../type/entityReferenceList.json",
           "default": null
+        },
+        "userCount": {
+          "description": "Distinct active users assigned this persona directly, through a team, or as their default persona. Derived when requested; does not change direct assignments.",
+          "type": "integer",
+          "minimum": 0,
+          "readOnly": true
         },
         "version": {
           "description": "Metadata version of the entity.",
@@ -550,6 +556,20 @@ View the complete Persona schema in your preferred format:
       "displayName": "Jane Smith"
     }
   ]
+}
+```
+
+---
+
+#### `userCount` (integer)
+**Type**: `integer`
+**Required**: No (read-only)
+**Minimum**: `0`
+**Description**: Distinct active users assigned this persona directly, through a team, or as their default persona. Derived when requested; does not change direct assignments
+
+```json
+{
+  "userCount": 42
 }
 ```
 

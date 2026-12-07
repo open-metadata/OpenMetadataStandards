@@ -131,7 +131,7 @@ View the complete Team schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/teams/team.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Team",
       "description": "This schema defines the Team entity. A `Team` is a group of zero or more users and/or other teams. Teams can own zero or more data assets. Hierarchical teams are supported `Organization` -> `BusinessUnit` -> `Division` -> `Department`.",
       "type": "object",
@@ -195,6 +195,14 @@ View the complete Team schema in your preferred format:
         },
         "updatedBy": {
           "description": "User who made the update.",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
           "type": "string"
         },
         "impersonatedBy": {
@@ -272,6 +280,10 @@ View the complete Team schema in your preferred format:
         "domains": {
           "description": "Domain the Team belongs to.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "extension": {
+          "description": "Entity extension data with custom attributes added to the entity.",
+          "$ref": "../../type/basic.json#/definitions/entityExtension"
         }
       },
 
@@ -1090,6 +1102,39 @@ View the complete Team schema in your preferred format:
 
 ---
 
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "admin"
+}
+```
+
+---
+
+#### `extension` (entityExtension)
+**Type**: `object`
+**Required**: No
+**Description**: Entity extension data with custom attributes added to the entity. Custom property definitions are set per deployment; see [Custom Properties](#custom-properties)
+
+---
+
 #### `impersonatedBy`
 **Type**: `object`
 **Required**: No
@@ -1535,6 +1580,12 @@ Common custom properties include:
 - **Cost Center**: Billing allocation
 - **Retention Period**: Data retention requirements
 - **Application Owner**: Owning application/team
+
+Custom properties are defined per deployment, so their definitions and allowed
+values are not listed here. Read them from the Custom Properties settings in the
+product, or from the metadata types API:
+
+`GET /api/v1/metadata/types/name/team?fields=customProperties`
 
 See [Custom Properties](../metadata-specifications/custom-properties.md)
 for details on defining and using custom properties.

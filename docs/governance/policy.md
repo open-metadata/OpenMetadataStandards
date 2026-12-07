@@ -132,7 +132,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/policies/policy.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Policy",
       "description": "A `Policy` defines control that needs to be applied across different Data Entities.",
       "type": "object",
@@ -754,6 +754,7 @@ Supported operations that can be controlled by policies:
 - `GenerateToken`: Generate authentication tokens
 - `EditScim`: Edit SCIM information
 - `Impersonate`: Impersonate users
+- `ExecuteSparqlQuery`: Execute SPARQL queries against the knowledge graph
 - `AuditLogs`: Access audit logs
 - `All`: All operations
 

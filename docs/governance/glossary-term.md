@@ -87,7 +87,7 @@ View the complete GlossaryTerm schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/glossaryTerm.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "GlossaryTerm",
       "description": "This schema defines te Glossary term entities.",
       "$comment": "@om-entity-type",
@@ -137,6 +137,11 @@ View the complete GlossaryTerm schema in your preferred format:
           "description": "A unique name that identifies a glossary term. It captures name hierarchy of glossary of terms in the form of `glossaryName.parentTerm.childTerm`.",
           "$ref": "../../type/basic.json#/definitions/fullyQualifiedEntityName"
         },
+        "iri": {
+          "description": "Canonical IRI of this term in its source ontology (e.g., `http://example.com/ontology/hcp#HealthcareProvider`). Preserves identity across ontology import/export round-trips and is used as the RDF subject when present. Empty for terms not sourced from an external ontology.",
+          "type": "string",
+          "format": "uri"
+        },
         "synonyms": {
           "description": "Alternate names that are synonyms or near-synonyms for the glossary term.",
           "type": "array",
@@ -157,8 +162,12 @@ View the complete GlossaryTerm schema in your preferred format:
           "$ref": "../../type/entityReferenceList.json"
         },
         "relatedTerms": {
-          "description": "Other glossary terms that are related to this glossary term.",
-          "$ref": "../../type/entityReferenceList.json"
+          "description": "Other glossary terms that are related to this glossary term with typed semantic relations.",
+          "type": "array",
+          "items": {
+            "$ref": "../../type/termRelation.json"
+          },
+          "default": []
         },
         "references": {
           "description": "Link to a reference from an external glossary.",
@@ -166,6 +175,14 @@ View the complete GlossaryTerm schema in your preferred format:
           "items": {
             "$ref": "../../entity/data/glossaryTerm.json#/definitions/termReference"
           }
+        },
+        "conceptMappings": {
+          "description": "Optional mappings to external concepts (e.g., SKOS alignments).",
+          "type": "array",
+          "items": {
+            "$ref": "../../type/conceptMapping.json"
+          },
+          "default": []
         },
         "version": {
           "description": "Metadata version of the entity.",
@@ -247,6 +264,10 @@ View the complete GlossaryTerm schema in your preferred format:
         "dataProducts": {
           "description": "List of data products this entity is part of.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "dataContract": {
+          "description": "Reference to the data contract for this entity.",
+          "$ref": "../../type/entityReference.json"
         },
         "votes": {
           "description": "Votes on the entity.",
@@ -805,25 +826,53 @@ View the complete GlossaryTerm schema in your preferred format:
 
 ---
 
-#### `relatedTerms[]` (GlossaryTerm[])
-**Type**: `array` of GlossaryTerm references
-**Required**: No
-**Description**: Related glossary terms (non-hierarchical relationships)
+#### `relatedTerms[]` (TermRelation[])
+**Type**: `array` of TermRelation objects
+**Required**: No (default: `[]`)
+**Description**: Other glossary terms that are related to this glossary term with typed semantic relations. Schema: `type/termRelation.json`
+
+**TermRelation Object**:
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `term` | EntityReference | Yes | Reference to the related glossary term |
+| `id` | uuid | No | Unique identifier of this relation edge |
+| `relationType` | string | No | Type of the relation (for example `broader`, `narrower`, `synonym`, `relatedTo`). Pattern `^[a-zA-Z][a-zA-Z0-9]*$`; default `relatedTo` |
+| `relationshipType` | EntityReference | No | Resolved first-class relationship type |
+| `provenance` | enum | No | How this relation edge originated (default: `Manual`) |
+| `status` | EntityStatus | No | Approval status of this relation edge (see `entityStatus` values) |
+| `createdBy` | string | No | User who first authored or imported the relationship |
+| `createdAt` | timestamp | No | Time the relationship was first persisted |
+
+**provenance Allowed Values**:
+
+- `Manual` - The relation was authored by a user (default)
+- `Inferred` - The relation was inferred from other relations or data
+- `Imported` - The relation was imported from an external ontology
+- `AiSuggested` - The relation was suggested by an AI agent
 
 ```json
 {
   "relatedTerms": [
     {
-      "id": "related-term-uuid-1",
-      "type": "glossaryTerm",
-      "name": "Order",
-      "fullyQualifiedName": "BusinessGlossary.Order"
+      "term": {
+        "id": "related-term-uuid-1",
+        "type": "glossaryTerm",
+        "name": "Order",
+        "fullyQualifiedName": "BusinessGlossary.Order"
+      },
+      "relationType": "relatedTo",
+      "provenance": "Manual"
     },
     {
-      "id": "related-term-uuid-2",
-      "type": "glossaryTerm",
-      "name": "Revenue",
-      "fullyQualifiedName": "BusinessGlossary.Revenue"
+      "term": {
+        "id": "related-term-uuid-2",
+        "type": "glossaryTerm",
+        "name": "Revenue",
+        "fullyQualifiedName": "BusinessGlossary.Revenue"
+      },
+      "relationType": "relatedTo",
+      "provenance": "Manual"
     }
   ]
 }
@@ -875,8 +924,21 @@ View the complete GlossaryTerm schema in your preferred format:
 
 ---
 
+#### `iri`
+**Type**: `string` (uri)
+**Required**: No
+**Description**: Canonical IRI of this term in its source ontology (for example `http://example.com/ontology/hcp#HealthcareProvider`). Preserves identity across ontology import/export round-trips and is used as the RDF subject when present. Empty for terms not sourced from an external ontology
+
+```json
+{
+  "iri": "http://example.com/ontology/hcp#HealthcareProvider"
+}
+```
+
+---
+
 #### `conceptMappings[]` (ConceptMapping[])
-**Type**: `array` of concept mapping objects
+**Type**: `array` of concept mapping objects (schema: `type/conceptMapping.json`)
 **Required**: No (default: `[]`)
 **Description**: Optional mappings to external concepts (for example, SKOS alignments)
 
@@ -1041,6 +1103,23 @@ View the complete GlossaryTerm schema in your preferred format:
       "fullyQualifiedName": "CustomerAnalytics"
     }
   ]
+}
+```
+
+---
+
+#### `dataContract` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No
+**Description**: Reference to the data contract for this entity
+
+```json
+{
+  "dataContract": {
+    "id": "d1e2f3a4-b5c6-4d7e-8f90-a1b2c3d4e5f6",
+    "type": "dataContract",
+    "name": "customer-term-contract"
+  }
 }
 ```
 
@@ -1322,10 +1401,14 @@ View the complete GlossaryTerm schema in your preferred format:
   ],
   "relatedTerms": [
     {
-      "id": "related-uuid-1",
-      "type": "glossaryTerm",
-      "name": "Order",
-      "fullyQualifiedName": "BusinessGlossary.Order"
+      "term": {
+        "id": "related-uuid-1",
+        "type": "glossaryTerm",
+        "name": "Order",
+        "fullyQualifiedName": "BusinessGlossary.Order"
+      },
+      "relationType": "relatedTo",
+      "provenance": "Manual"
     }
   ],
   "references": [
@@ -1617,16 +1700,7 @@ Content-Type: application/json
     "type": "glossaryTerm"
   },
   "synonyms": ["Client", "Account", "Buyer"],
-  "relatedTerms": [
-    {
-      "id": "order-term-uuid",
-      "type": "glossaryTerm"
-    },
-    {
-      "id": "revenue-term-uuid",
-      "type": "glossaryTerm"
-    }
-  ],
+  "relatedTerms": ["BusinessGlossary.Order", "BusinessGlossary.Revenue"],
   "references": [
     {
       "name": "CRM Documentation",

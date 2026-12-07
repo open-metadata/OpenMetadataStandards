@@ -84,7 +84,7 @@ View the complete Classification schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/classification/classification.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Classification",
       "$comment": "@om-entity-type",
       "description": "A `Classification` entity contains hierarchical terms called tags used for categorizing and classifying data assets and other entities.",
@@ -827,7 +827,7 @@ View the complete Classification schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 
@@ -908,7 +908,7 @@ View the complete Classification schema in your preferred format:
       "fullyQualifiedName": "data-steward"
     }
   ],
-  "entityStatus": "Active",
+  "entityStatus": "Approved",
   "autoClassificationConfig": {
     "enabled": true,
     "conflictResolution": "highest_confidence",

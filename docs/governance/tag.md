@@ -92,7 +92,7 @@ View the complete Tag schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/classification/tag.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Tag",
       "$comment": "@om-entity-type",
       "description": "A `Tag` entity is used for classification or categorization. It is a term defined under `Classification` entity. Tags are used to label the entities and entity fields, such as Tables, and Columns.",
@@ -926,7 +926,7 @@ View the complete Tag schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 

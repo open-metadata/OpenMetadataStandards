@@ -27,7 +27,7 @@ View the complete SearchIndex schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/SearchIndex.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "SearchIndex",
       "description": "A `SearchIndex` is a index mapping definition in ElasticSearch or OpenSearch",
       "type": "object",

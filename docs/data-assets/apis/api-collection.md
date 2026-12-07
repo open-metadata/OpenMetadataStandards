@@ -149,7 +149,7 @@ View the complete ApiCollection schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/apiCollection.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "APICollection",
       "$comment": "@om-entity-type",
       "description": "This schema defines the APICollection entity. API Collection allows user to group multiple APIs together. In OpenAPI specification its marked as a Tag.",
@@ -1028,7 +1028,7 @@ View the complete ApiCollection schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 
@@ -1112,7 +1112,7 @@ View the complete ApiCollection schema in your preferred format:
     "sla": "99.9%"
   },
   "sourceHash": "abc123def456",
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
 }
 ```
 

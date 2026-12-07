@@ -121,7 +121,7 @@ View the complete Application schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/applications/app.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "App",
       "description": "This schema defines the applications for Open-Metadata.",
       "type": "object",
@@ -1211,8 +1211,17 @@ View the complete Application schema in your preferred format:
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `scheduleTimeline` | enum | Yes | Timeline: Hourly, Daily, Weekly, Monthly, Custom, None (default: Weekly) |
+| `scheduleTimeline` | enum | Yes | Schedule timeline option (default: `Weekly`) |
 | `cronExpression` | string | No | Cron Expression in case of Custom scheduled Trigger |
+
+**`scheduleTimeline` values**:
+
+- `Hourly`: Run the app every hour
+- `Daily`: Run the app once a day
+- `Weekly`: Run the app once a week (schema default)
+- `Monthly`: Run the app once a month
+- `Custom`: Run the app on the schedule given in `cronExpression`
+- `None`: Do not schedule the app; it runs only on demand
 
 **Example**:
 

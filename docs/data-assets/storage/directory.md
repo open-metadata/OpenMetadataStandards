@@ -39,7 +39,7 @@ View the complete Directory schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/directory.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Directory",
       "description": "This schema defines the Directory entity. A Directory is a folder or organizational unit in a Drive Service that can contain files, worksheets, and other directories.",
       "type": "object",

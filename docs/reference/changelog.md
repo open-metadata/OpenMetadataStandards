@@ -5,7 +5,46 @@ Version history and changes for OpenMetadata Standards.
 
 ---
 
-## Version 2.0.7 (Current)
+## Version 2.1.1 (Current)
+
+**Standards Snapshot Date**: December 6, 2026
+
+### Schema Snapshot
+
+- Synchronized all 1140 JSON schemas from OpenMetadata
+  [`2.1.1-release`](https://github.com/open-metadata/OpenMetadata/releases/tag/2.1.1-release)
+  at commit [`69b4f421`](https://github.com/open-metadata/OpenMetadata/commit/69b4f4211cb35ae92d48a50c3f1d3da073520db7).
+- Compared with the 2.0.7 snapshot: 231 schemas added, 909 modified, and 6 removed. 649 of the
+  modified schemas change only the JSON Schema dialect.
+- Added the [2.1 schema change inventory](schema-changes-2.1.md), which lists every file and the
+  breaking schema changes.
+
+### JSON Schema 2020-12
+
+- All schemas move from JSON Schema draft-07 to draft 2020-12. The compatibility review found no
+  change in validation behavior, except that `databasePolicyConfig.json` still uses the draft-07
+  `dependencies` keyword, which 2020-12 validators ignore.
+
+### Major Additions
+
+- Ontology management: ontology, concept, property, axiom, change set, release, and relationship
+  type entities, ontology packs, and RDF inference and SPARQL APIs.
+- Change requests, workflow lifecycle configuration, and the metadata collection workflow task.
+- Conversations, context memory extraction, and memory conflict review tasks.
+- Metric groups and metric hierarchies, data quality dimensions, and test case incident groups.
+- Alert catalog and alert health schemas.
+- New Rill, Clickzetta, Databend, Data360, Neo4j, NATS, and Tableau pipeline connection schemas.
+
+### Breaking Changes
+
+- Removed the remaining thread-based task schemas and the `task*` and `suggestion*` change event types.
+- Removed the Delta Lake database connector and the `sampleDataStorageConfig` connector setting.
+- Microsoft Fabric connections require `authType` instead of `clientSecret`.
+- Context memory renames `status` to `entityStatus` and replaces the `Active` value with `Approved`.
+
+---
+
+## Version 2.0.7
 
 **Standards Snapshot Date**: November 12, 2026
 
