@@ -6,11 +6,13 @@ Comprehensive JSON Schema specifications for OpenMetadata entities, types, APIs,
 
 ## Overview
 
-OpenMetadata Standards 2.0 includes **911 JSON Schema** files that define the structure, validation rules, and documentation for all metadata entities and types.
+OpenMetadata Standards 2.1 includes **1140 JSON Schema** files that define the structure, validation rules, and documentation for all metadata entities and types.
+The schemas use JSON Schema draft 2020-12.
 
-The snapshot is synchronized from OpenMetadata's `2.0.0-release` tag. See the
-[2.0 schema change inventory](../reference/schema-changes-2.0.md) for provenance, compatibility
-notes, and the complete file-level delta.
+The snapshot is synchronized from OpenMetadata's `2.1.1-release` tag. See the
+[2.1 schema change inventory](../reference/schema-changes-2.1.md) for provenance, compatibility
+notes, and the complete file-level delta. Earlier changes are in the
+[2.0 schema change inventory](../reference/schema-changes-2.0.md).
 
 ## Schema Categories
 

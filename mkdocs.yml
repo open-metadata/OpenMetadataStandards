@@ -276,8 +276,9 @@ nav:
       - Validation: developer/validation.md
       - SEO Guide: developer/seo-guide.md
   - Breaking Changes:
+      - "2.0 → 2.1 Schema Changes": reference/schema-changes-2.1.md
       - "1.13 → 2.0 Overview": breaking-changes/index.md
-      - Schema Change Inventory: reference/schema-changes-2.0.md
+      - "2.0 Schema Change Inventory": reference/schema-changes-2.0.md
       - API & Schema Contracts: breaking-changes/api.md
       - Discovery & Search (Explore): breaking-changes/discovery-and-search.md
       - Collaboration & Tasks: breaking-changes/collaboration.md
