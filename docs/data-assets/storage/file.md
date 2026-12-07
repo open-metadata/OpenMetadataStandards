@@ -139,7 +139,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/file.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "File",
       "$comment": "@om-entity-type",
       "description": "This schema defines the File entity. A File is a document or resource stored in a Drive Service.",

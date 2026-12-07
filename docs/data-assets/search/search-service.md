@@ -155,7 +155,7 @@ View the complete SearchService schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/services/searchService.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Search Service",
       "description": "This schema defines the Search Service entity, such as ElasticSearch, OpenSearch.",
       "type": "object",
@@ -308,6 +308,10 @@ View the complete SearchService schema in your preferred format:
         "domains": {
           "description": "Domains the search service belongs to.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "serviceAttributes": {
+          "description": "Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests.",
+          "$ref": "./serviceAttributes.json"
         },
         "ingestionRunner": {
           "description": "The ingestion agent responsible for executing the ingestion pipeline.",
@@ -900,6 +904,36 @@ The `searchConnection` object contains a `config` property with a `oneOf` constr
       "fullyQualifiedName": "search-analytics"
     }
   ]
+}
+```
+
+---
+
+#### `serviceAttributes` (ServiceAttributes)
+**Type**: `object`
+**Required**: No
+**Description**: Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests. Policy conditions can match on them to control who sees the assets of the service. Defined in `entity/services/serviceAttributes.json`; no additional properties are allowed.
+
+**Properties**:
+
+- `environment` (string enum) - Environment the source system runs in. A closed set; use tags on the service for anything outside it. Allowed values:
+    - `Development` - Development environment
+    - `Staging` - Staging environment
+    - `QA` - Quality assurance environment
+    - `UAT` - User acceptance testing environment
+    - `Production` - Production environment
+    - `Sandbox` - Sandbox environment
+    - `Other` - Any environment not covered by the other values
+- `region` (string) - Geographic region the source system is hosted in, for example `us-east-1` or `europe-west2`.
+- `deployment` (string) - Deployment or cluster identifier the source system belongs to, for example `prod-cluster-01`.
+
+```json
+{
+  "serviceAttributes": {
+    "environment": "Production",
+    "region": "us-east-1",
+    "deployment": "prod-cluster-01"
+  }
 }
 ```
 

@@ -39,7 +39,7 @@ View the complete Spreadsheet schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/spreadsheet.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Spreadsheet",
       "$comment": "@om-entity-type",
       "description": "This schema defines the Spreadsheet entity. A Spreadsheet is a file containing multiple worksheets/tabs, such as Google Sheets or Excel files.",

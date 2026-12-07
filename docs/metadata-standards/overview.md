@@ -112,8 +112,8 @@ OpenMetadata Standards are expressed in multiple complementary formats:
 ### 📋 JSON Schema
 **Human-readable, machine-validatable schemas**
 
-- JSON Schema Draft-07 specification
-- 911 schemas covering entities, APIs, configuration, ingestion, events, and reusable types
+- JSON Schema draft 2020-12 specification
+- 1140 schemas covering entities, APIs, configuration, ingestion, events, and reusable types
 - Strongly typed with validation rules
 - IDE autocomplete support
 - Used by OpenMetadata APIs

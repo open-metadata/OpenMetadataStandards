@@ -184,7 +184,7 @@ Custom properties are defined through the Type system:
     ```json
     {
       "$id": "https://open-metadata.org/schema/type/customProperty.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "CustomProperty",
       "description": "Custom property definition for extending entities.",
       "type": "object",

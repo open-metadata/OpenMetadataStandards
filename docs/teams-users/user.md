@@ -160,7 +160,7 @@ View the complete User schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/teams/user.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "User",
       "description": "A `User` represents a user of OpenMetadata. A user can be part of 0 or more teams. A special type of user called Bot is used for automation. A user can be an owner of zero or more data assets. A user can also follow zero or more data assets.",
       "type": "object",
@@ -209,6 +209,10 @@ View the complete User schema in your preferred format:
           "description": "External identifier from identity provider (used for SCIM).",
           "type": "string"
         },
+        "identityProviderSubject": {
+          "description": "Subject ('sub') claim recorded from the identity provider on first email-first login. Email addresses can be reassigned to a new person; binding the immutable subject lets a later login with the same address but a different subject be rejected instead of inheriting the previous owner's account. Distinct from externalId, which SCIM owns.",
+          "type": "string"
+        },
         "scimUserName": {
           "description": "Raw user name from SCIM.",
           "type": "string"
@@ -227,6 +231,14 @@ View the complete User schema in your preferred format:
         },
         "updatedBy": {
           "description": "User who made the update.",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
           "type": "string"
         },
         "impersonatedBy": {
@@ -274,6 +286,10 @@ View the complete User schema in your preferred format:
         },
         "defaultPersona": {
           "description": "Default Persona for the user from list of personas.",
+          "$ref": "../../type/entityReference.json"
+        },
+        "defaultDomain": {
+          "description": "The domain the user selects in the navbar to scope list views. Persisted so the global (navbar) domain filter is applied from the start of the session; it narrows lists only and never restricts access.",
           "$ref": "../../type/entityReference.json"
         },
         "personas": {
@@ -325,6 +341,11 @@ View the complete User schema in your preferred format:
           "description": "Last time the user was active in the system.",
           "$ref": "../../type/basic.json#/definitions/timestamp"
         },
+        "isFirstTimeUser": {
+          "description": "When true indicates the user is accessing the product for the first time. Turns false once the user first reaches the home page.",
+          "type": "boolean",
+          "default": true
+        },
         "personaPreferences": {
           "description": "User's personal preferences for each persona. Users can customize certain UI elements per persona while inheriting base persona configuration.",
           "type": "array",
@@ -332,6 +353,10 @@ View the complete User schema in your preferred format:
             "$ref": "../../type/personaPreferences.json"
           },
           "default": []
+        },
+        "extension": {
+          "description": "Entity extension data with custom attributes added to the entity.",
+          "$ref": "../../type/basic.json#/definitions/entityExtension"
         }
       },
 
@@ -808,6 +833,19 @@ View the complete User schema in your preferred format:
 
 ---
 
+#### `identityProviderSubject`
+**Type**: `string`
+**Required**: No
+**Description**: Subject (`sub`) claim recorded from the identity provider on first email-first login. Email addresses can be reassigned to a new person; binding the immutable subject lets a later login with the same address but a different subject be rejected instead of inheriting the previous owner's account. Distinct from `externalId`, which SCIM owns
+
+```json
+{
+  "identityProviderSubject": "00u1a2b3c4d5e6f7g8h9"
+}
+```
+
+---
+
 #### `scimUserName`
 **Type**: `string`
 **Required**: No
@@ -832,8 +870,14 @@ View the complete User schema in your preferred format:
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `authType` | enum | Yes | Authentication type: JWT, SSO, BASIC |
+| `authType` | enum | Yes | Authentication type: `JWT`, `SSO`, `BASIC` |
 | `config` | object | No | Auth-specific configuration (oneOf: ssoAuth, jwtAuth, basicAuth) |
+
+**`authType` values**:
+
+- `JWT`: The user or bot authenticates with a JSON Web Token (`jwtAuth` config)
+- `SSO`: The user authenticates through a single sign-on provider (`ssoAuth` config)
+- `BASIC`: The user authenticates with a username and password (`basicAuth` config)
 
 ```json
 {
@@ -1032,6 +1076,23 @@ View the complete User schema in your preferred format:
 
 ---
 
+#### `defaultDomain` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No
+**Description**: The domain the user selects in the navbar to scope list views. Persisted so the global (navbar) domain filter is applied from the start of the session; it narrows lists only and never restricts access
+
+```json
+{
+  "defaultDomain": {
+    "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "type": "domain",
+    "name": "Engineering"
+  }
+}
+```
+
+---
+
 #### `domains` (EntityReferenceList)
 **Type**: `array` of Domain references
 **Required**: No
@@ -1144,6 +1205,32 @@ View the complete User schema in your preferred format:
 
 ---
 
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "admin"
+}
+```
+
+---
+
 #### `impersonatedBy`
 **Type**: `object`
 **Required**: No (system-managed)
@@ -1213,8 +1300,21 @@ View the complete User schema in your preferred format:
 
 ---
 
+#### `isFirstTimeUser`
+**Type**: `boolean`
+**Required**: No (default: `true`)
+**Description**: When `true` indicates the user is accessing the product for the first time. Turns `false` once the user first reaches the home page
+
+```json
+{
+  "isFirstTimeUser": false
+}
+```
+
+---
+
 #### `personaPreferences`
-**Type**: `array`
+**Type: `array`
 **Required**: No (default: [])
 **Description**: User's personal preferences for each persona. Users can customize certain UI elements per persona while inheriting base persona configuration
 
@@ -1231,6 +1331,13 @@ View the complete User schema in your preferred format:
   ]
 }
 ```
+
+---
+
+#### `extension` (entityExtension)
+**Type**: `object`
+**Required**: No
+**Description**: Entity extension data with custom attributes added to the entity. Custom property definitions are set per deployment; see [Custom Properties](#custom-properties)
 
 ---
 
@@ -1513,6 +1620,12 @@ Common custom properties include:
 - **Cost Center**: Billing allocation
 - **Retention Period**: Data retention requirements
 - **Application Owner**: Owning application/team
+
+Custom properties are defined per deployment, so their definitions and allowed
+values are not listed here. Read them from the Custom Properties settings in the
+product, or from the metadata types API:
+
+`GET /api/v1/metadata/types/name/user?fields=customProperties`
 
 See [Custom Properties](../metadata-specifications/custom-properties.md)
 for details on defining and using custom properties.

@@ -97,9 +97,9 @@ Every entity in OpenMetadata Standards is expressed in three complementary forma
 
 ### :material-code-json: JSON Schema
 
-**Draft-07 validation schemas**
+**Draft 2020-12 validation schemas**
 
-- 911 schemas across entities, APIs, configuration, ingestion, events, and reusable types
+- 1140 schemas across entities, APIs, configuration, ingestion, events, and reusable types
 - Strongly typed definitions
 - Required/optional fields
 - Constraints and patterns

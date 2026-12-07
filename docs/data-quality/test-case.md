@@ -102,7 +102,7 @@ View the complete TestCase schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/tests/testCase.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "TestCase",
       "description": "Test case is a test definition to capture data quality tests against tables, columns, and other data assets.",
       "type": "object",
@@ -267,6 +267,10 @@ View the complete TestCase schema in your preferred format:
             "type": "string"
           },
           "default": []
+        },
+        "dataQualityDimension": {
+          "description": "Data quality dimension this test case belongs to. When not set at creation time, it defaults to the dimension of the test definition. Any dimension registered in Settings > Preferences > Data Quality can be used, system and custom alike.",
+          "$ref": "../type/entityReference.json"
         },
         "entityStatus": {
           "description": "Current status of the test case.",
@@ -834,6 +838,41 @@ View the complete TestCase schema in your preferred format:
 | `testCase` | EntityReference | No | Test case that this result is for |
 | `testDefinition` | EntityReference | No | Test definition that this result is for |
 | `dimensionResults` | array | No | List of dimensional test results |
+| `configuredMinBound` | number | No | Lower bound the test case asked for when the run executed, before the failure threshold widened it into `minBound` |
+| `configuredMaxBound` | number | No | Upper bound the test case asked for when the run executed, before the failure threshold widened it into `maxBound` |
+| `appliedThreshold` | TestCaseAppliedThreshold | No | Failure threshold the run was judged by, as configured when it executed. Absent for a run recorded before the snapshot existed |
+| `duration` | number | No | Wall-clock time the test case run took, in milliseconds |
+| `errorDetails` | TestCaseErrorDetails | No | Structured error details when the run was aborted by an error |
+| `evaluationScope` | TestCaseEvaluationScope | No | Which rows the run was measured on. Absent for a run that recorded no scope |
+
+**TestCaseAppliedThreshold Object Properties** (no additional properties):
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `applied` | boolean | `true` | Whether this run used a failure tolerance. When `false`, `value` and `unit` do not explain the verdict |
+| `value` | number | `0` | Deviation the run tolerated before it was reported as failed. `0` tolerated nothing |
+| `unit` | ThresholdUnit enum | `ABSOLUTE` | How the threshold reads |
+
+`unit` allowed values: `ABSOLUTE` (a raw deviation), `PERCENTAGE` (a share of what it applies to). Default `ABSOLUTE`.
+
+**TestCaseErrorDetails Object Properties** (no additional properties):
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `errorType` | string | Type of the error, for example the exception class name |
+| `message` | string | Human-readable error message |
+| `stackTrace` | string | Formatted stack trace of the error |
+
+**TestCaseEvaluationScope Object Properties** (no additional properties):
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `executionSource` | TableExecutionSource | | Physical table the run read (`databaseName`, `schemaName`, `tableName`, optional `shardDate`) |
+| `sampled` | boolean | `false` | Whether the run read a sample of the table. `false` when the test runs its own SQL, which ignores the configured sample |
+| `profileSample` | number | | Size of the sample read, in the unit `profileSampleType` names |
+| `profileSampleType` | enum | | `PERCENTAGE` (a percentage of the table) or `ROWS` (a number of rows). Read only when `sampled` is `true` |
+| `partitioned` | boolean | `false` | Whether the rows read were restricted to a partition |
+| `partitionColumnName` | string | | Column the partition filter was applied on |
 
 **Example - Success**:
 
@@ -1010,6 +1049,24 @@ View the complete TestCase schema in your preferred format:
 ```json
 {
   "dimensionColumns": ["region", "product_category"]
+}
+```
+
+---
+
+#### `dataQualityDimension` (EntityReference)
+**Type**: `object` (reference to a `dataQualityDimension` entity, see `schemas/tests/dataQualityDimension.json`)
+**Required**: No
+**Description**: Data quality dimension this test case belongs to. When not set at creation time, it defaults to the dimension of the test definition. Any dimension registered in Settings > Preferences > Data Quality can be used, system and custom alike.
+
+```json
+{
+  "dataQualityDimension": {
+    "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "type": "dataQualityDimension",
+    "name": "Completeness",
+    "fullyQualifiedName": "Completeness"
+  }
 }
 ```
 

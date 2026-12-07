@@ -108,7 +108,7 @@ View the complete TestSuite schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/tests/testSuite.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "TestSuite",
       "description": "TestSuite is a set of test cases grouped together to capture data quality tests against data entities.",
       "type": "object",

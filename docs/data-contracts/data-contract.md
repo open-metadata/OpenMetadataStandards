@@ -141,7 +141,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/dataContract.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "DataContract",
       "description": "A `DataContract` entity defines the schema and quality guarantees for a data asset.",
       "type": "object",
@@ -458,6 +458,13 @@ graph TD
         "sourceUrl": {
           "description": "Source URL of the data contract.",
           "$ref": "../../type/basic.json#/definitions/sourceUrl"
+        },
+        "odcsPreservedFields": {
+          "description": "ODCS metadata without a native OpenMetadata mapping, retained as a generic JSON document for export. Native fields remain authoritative. Omission on PUT preserves it; an empty object clears it.",
+          "type": "object",
+          "existingJavaType": "com.fasterxml.jackson.databind.JsonNode",
+          "additionalProperties": true,
+          "default": null
         },
         "latestResult": {
           "description": "Latest validation result for this data contract.",
@@ -1026,9 +1033,33 @@ graph LR
 
 | Status | Description | Actions |
 |--------|-------------|---------|
-| **Draft** | Contract being developed | Edit, review, approve |
-| **Active** | Contract is active and enforced | Monitor compliance |
-| **Deprecated** | Contract no longer active | Migrate to new version |
+| `Draft` | Contract being developed | Edit, review, approve |
+| `Active` | Contract is active and enforced | Monitor compliance |
+| `Deprecated` | Contract no longer active | Migrate to new version |
+
+### SLA Units
+
+| Property | Allowed `unit` values |
+|----------|-----------------------|
+| `sla.refreshFrequency.unit` | `hour`, `day`, `week`, `month`, `year` |
+| `sla.maxLatency.unit` | `minute`, `hour`, `day` |
+| `sla.retention.unit` | `day`, `week`, `month`, `year` |
+
+The `sla.timezone` property accepts one of the timezone labels listed in the schema (for example `GMT-10:00 (Pacific/Honolulu)`). The list is long, so see `schemas/entity/data/dataContract.json` for the full set.
+
+## ODCS Preserved Fields
+
+`odcsPreservedFields` (`object`, optional, default `null`) holds ODCS metadata without a native OpenMetadata mapping, retained as a generic JSON document for export. Native fields remain authoritative. Omission on PUT preserves it; an empty object clears it.
+
+```json
+{
+  "odcsPreservedFields": {
+    "customProperties": [
+      { "property": "costCenter", "value": "1234" }
+    ]
+  }
+}
+```
 
 ## Best Practices
 

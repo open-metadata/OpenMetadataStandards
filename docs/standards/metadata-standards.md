@@ -10,8 +10,8 @@ OpenMetadata Standards aligns with and supports multiple industry standards for 
 ## Supported Standards
 
 ### JSON Schema
-- Draft-07 (current)
-- Draft 2020-12 (planned migration)
+- Draft 2020-12 (current, since OpenMetadata 2.1)
+- Draft-07 (OpenMetadata 2.0 and earlier)
 
 ### W3C Standards
 - RDF 1.1

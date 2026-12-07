@@ -37,7 +37,7 @@ View the complete Table schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/table.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Table",
       "description": "A `Table` entity organizes data in rows and columns and is defined in a `Database Schema`.",
       "type": "object",
@@ -49,8 +49,8 @@ View the complete Table schema in your preferred format:
           "type": "string",
           "enum": [
             "Regular", "External", "Dynamic", "View", "SecureView",
-            "MaterializedView", "Iceberg", "Local", "Partitioned",
-            "Foreign", "Transient", "Stream", "Stage", "SemanticView"
+            "MaterializedView", "Iceberg", "DeltaLake", "Local", "Partitioned",
+            "Foreign", "Transient", "Stream", "Stage", "SemanticView", "Sharded"
           ]
         },
         "tableConstraint": {
@@ -99,6 +99,17 @@ View the complete Table schema in your preferred format:
         },
         "tableType": {
           "$ref": "#/definitions/tableType"
+        },
+        "tableSharding": {
+          "$ref": "../../type/tableSharding.json"
+        },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
         },
         "columns": {
           "description": "Table columns",
@@ -278,6 +289,7 @@ View the complete Table schema in your preferred format:
             om:SecureViewTable
             om:MaterializedViewTable
             om:IcebergTable
+            om:DeltaLakeTable
             om:LocalTable
             om:PartitionedTable
             om:ForeignTable
@@ -285,6 +297,7 @@ View the complete Table schema in your preferred format:
             om:StreamTable
             om:StageTable
             om:SemanticViewTable
+            om:ShardedTable
         ) .
 
     # Example Instance
@@ -687,17 +700,64 @@ View the complete Table schema in your preferred format:
 - `SecureView` - Secure view (Snowflake)
 - `MaterializedView` - Materialized view with physical storage
 - `Iceberg` - Apache Iceberg table
+- `DeltaLake` - Delta Lake table
 - `Local` - Local table
 - `Partitioned` - Partitioned table
 - `Foreign` - Foreign table
 - `Transient` - Transient table (Snowflake)
 - `Stream` - Stream table (Snowflake)
-- `Stage`
-- `SemanticView`
+- `Stage` - Stage table
+- `SemanticView` - Semantic view
+- `Sharded` - Family of daily shard tables represented by one entity; see `tableSharding`
 
 ```json
 {
   "tableType": "Regular"
+}
+```
+
+---
+
+#### `tableSharding` (TableSharding)
+**Type**: `object`
+**Required**: No
+**Description**: Daily shard family metadata. Columns describe the representative. Used with `tableType` `Sharded`.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `prefix` | `string` | Yes | Table name prefix shared by all shards |
+| `suffixFormat` | `string` enum | Yes | Format of the date suffix. Allowed value: `YYYYMMDD` |
+| `representative` | `TableExecutionSource` | Yes | Physical shard that the columns describe |
+| `shardCount` | `integer` (minimum 1) | Yes | Number of shards in the family |
+| `firstShardDate` | `string` (`date`) | Yes | Date of the earliest shard |
+| `lastShardDate` | `string` (`date`) | Yes | Date of the latest shard |
+
+No additional properties are allowed.
+
+**TableExecutionSource Object** (physical execution target, `type/tableExecutionSource.json`):
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `databaseName` | `string` (minLength 1) | Yes | Name of the database that holds the physical table |
+| `schemaName` | `string` (minLength 1) | Yes | Name of the schema that holds the physical table |
+| `tableName` | `string` (minLength 1) | Yes | Name of the physical table |
+| `shardDate` | `string` (`date`) | No | Date of the shard |
+
+```json
+{
+  "tableSharding": {
+    "prefix": "events_",
+    "suffixFormat": "YYYYMMDD",
+    "representative": {
+      "databaseName": "analytics",
+      "schemaName": "raw",
+      "tableName": "events_20240131",
+      "shardDate": "2024-01-31"
+    },
+    "shardCount": 31,
+    "firstShardDate": "2024-01-01",
+    "lastShardDate": "2024-01-31"
+  }
 }
 ```
 
@@ -709,6 +769,22 @@ View the complete Table schema in your preferred format:
 **Description**: Primary keys, foreign keys, and other table-level constraints
 
 **TableConstraint Object**:
+
+`constraintType` allowed values:
+
+- `UNIQUE` - Unique constraint
+- `PRIMARY_KEY` - Primary key
+- `FOREIGN_KEY` - Foreign key
+- `SORT_KEY` - Sort key
+- `DIST_KEY` - Distribution key
+- `CLUSTER_KEY` - Clustering key
+
+`relationshipType` allowed values:
+
+- `ONE_TO_ONE` - One-to-one relationship
+- `ONE_TO_MANY` - One-to-many relationship
+- `MANY_TO_ONE` - Many-to-one relationship
+- `MANY_TO_MANY` - Many-to-many relationship
 
 ```json
 {
@@ -1096,6 +1172,8 @@ View the complete Table schema in your preferred format:
 }
 ```
 
+**`executionSource`** (TableExecutionSource, optional): Physical table that was profiled, with `databaseName`, `schemaName`, `tableName` (all required) and an optional `shardDate`. The same optional property is available on `tableData` (sample data) and on `columnProfile`. It identifies the physical shard when the entity has `tableType` `Sharded`.
+
 ---
 
 ### Lineage Properties
@@ -1155,6 +1233,32 @@ View the complete Table schema in your preferred format:
 ```json
 {
   "version": 2.3
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "jane.doe"
 }
 ```
 
@@ -1781,7 +1885,7 @@ Get sample data from a table.
 ```http
 GET /v1/tables/{id}/sampleData
 
-Response: TableData (sample rows)
+Response: TableData (sample rows; optional `executionSource` names the physical table that the rows came from)
 ```
 
 ### Add Custom Metric

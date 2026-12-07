@@ -26,7 +26,7 @@ Browse schemas by category in the navigation menu.
 
 ## Validation
 
-All schemas use JSON Schema Draft-07 for validation.
+All schemas use JSON Schema draft 2020-12 for validation. Before OpenMetadata 2.1 they used draft-07; see the [2.1 schema change inventory](../reference/schema-changes-2.1.md#json-schema-dialect-draft-07-2020-12) for the compatibility review.
 
 ## Versioning
 

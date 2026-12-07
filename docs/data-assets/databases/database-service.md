@@ -37,7 +37,7 @@ View the complete DatabaseService schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/services/databaseService.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Database Service",
       "description": "This schema defines the `Database Service` is a service such as MySQL, BigQuery, Redshift, Postgres, or Snowflake. Alternative terms such as Database Cluster, Database Server instance are also used for database service.",
       "type": "object",
@@ -57,14 +57,14 @@ View the complete DatabaseService schema in your preferred format:
             "Postgres", "Timescale", "Mssql", "MicrosoftAccess", "Oracle", "Athena",
             "Hive", "Impala", "Presto", "Trino", "Vertica",
             "Glue", "MariaDB", "Druid", "Db2", "Clickhouse",
-            "Databricks", "AzureSQL", "DynamoDB", "SingleStore", "SQLite",
-            "DeltaLake", "Salesforce", "PinotDB", "Datalake", "DomoDatabase",
+            "Clickzetta", "Databricks", "Databend", "AzureSQL", "DynamoDB", "SingleStore", "SQLite",
+            "Salesforce", "PinotDB", "Datalake", "DomoDatabase",
             "QueryLog", "CustomDatabase", "Dbt", "SapHana", "SapSuccessFactors",
             "MongoDB", "Cassandra", "Couchbase", "Greenplum", "Doris",
             "StarRocks", "UnityCatalog", "SAS", "Teradata", "SapErp",
             "Synapse", "Exasol", "Cockroach", "SSAS", "Epic",
             "ServiceNow", "Dremio", "MicrosoftFabric", "BurstIQ", "Informix",
-            "Iomete", "QuestDB", "SapBw4Hana"
+            "Iomete", "QuestDB", "Data360", "SapBw4Hana", "Neo4j"
           ]
         },
         "databaseConnection": {
@@ -79,12 +79,13 @@ View the complete DatabaseService schema in your preferred format:
               "oneOf": [
                 {"$ref": "./connections/database/bigQueryConnection.json"},
                 {"$ref": "./connections/database/bigTableConnection.json"},
+                {"$ref": "./connections/database/clickzettaConnection.json"},
                 {"$ref": "./connections/database/athenaConnection.json"},
                 {"$ref": "./connections/database/azureSQLConnection.json"},
                 {"$ref": "./connections/database/clickhouseConnection.json"},
                 {"$ref": "./connections/database/databricksConnection.json"},
+                {"$ref": "./connections/database/databendConnection.json"},
                 {"$ref": "./connections/database/db2Connection.json"},
-                {"$ref": "./connections/database/deltaLakeConnection.json"},
                 {"$ref": "./connections/database/druidConnection.json"},
                 {"$ref": "./connections/database/dynamoDBConnection.json"},
                 {"$ref": "./connections/database/glueConnection.json"},
@@ -124,7 +125,9 @@ View the complete DatabaseService schema in your preferred format:
                 {"$ref": "./connections/database/cockroachConnection.json"},
                 {"$ref": "./connections/database/ssasConnection.json"},
                 {"$ref": "./connections/database/epicConnection.json"},
-                {"$ref": "./connections/database/serviceNowConnection.json"}
+                {"$ref": "./connections/database/serviceNowConnection.json"},
+                {"$ref": "./connections/database/data360Connection.json"},
+                {"$ref": "./connections/database/neo4jConnection.json"}
               ]
             }
           },
@@ -224,6 +227,10 @@ View the complete DatabaseService schema in your preferred format:
         "domains": {
           "description": "Domains the Database service belongs to.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "serviceAttributes": {
+          "description": "Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests.",
+          "$ref": "./serviceAttributes.json"
         },
         "ingestionRunner": {
           "description": "The ingestion agent responsible for executing the ingestion pipeline.",
@@ -630,12 +637,13 @@ View the complete DatabaseService schema in your preferred format:
 - `Druid` - Apache Druid
 - `Db2` - IBM Db2
 - `Clickhouse` - ClickHouse OLAP database
+- `Clickzetta` - ClickZetta
 - `Databricks` - Databricks SQL
+- `Databend` - Databend
 - `AzureSQL` - Azure SQL Database
 - `DynamoDB` - Amazon DynamoDB
 - `SingleStore` - SingleStore (formerly MemSQL)
 - `SQLite` - SQLite
-- `DeltaLake` - Delta Lake
 - `Salesforce` - Salesforce
 - `PinotDB` - Apache Pinot
 - `Datalake` - Data Lake
@@ -667,7 +675,12 @@ View the complete DatabaseService schema in your preferred format:
 - `Informix` - IBM Informix
 - `Iomete` - IOMETE
 - `QuestDB` - QuestDB
+- `Data360` - Salesforce Data 360 (formerly Data Cloud)
 - `SapBw4Hana` - SAP BW/4HANA
+- `Neo4j` - Neo4j graph database
+
+!!! note
+    The `DeltaLake` database service type and its connector were removed in OpenMetadata 2.1. Delta Lake tables are now represented by the table type `DeltaLake` on the [Table](table.md) entity.
 
 ```json
 {
@@ -870,6 +883,36 @@ The `config` property can be one of 47 different database connection types:
       "fullyQualifiedName": "CustomerAnalytics"
     }
   ]
+}
+```
+
+---
+
+#### `serviceAttributes` (ServiceAttributes)
+**Type**: `object`
+**Required**: No
+**Description**: Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests. Policy conditions can match on them to control who sees the assets of the service. Defined in `entity/services/serviceAttributes.json`; no additional properties are allowed.
+
+**Properties**:
+
+- `environment` (string enum) - Environment the source system runs in. A closed set; use tags on the service for anything outside it. Allowed values:
+    - `Development` - Development environment
+    - `Staging` - Staging environment
+    - `QA` - Quality assurance environment
+    - `UAT` - User acceptance testing environment
+    - `Production` - Production environment
+    - `Sandbox` - Sandbox environment
+    - `Other` - Any environment not covered by the other values
+- `region` (string) - Geographic region the source system is hosted in, for example `us-east-1` or `europe-west2`.
+- `deployment` (string) - Deployment or cluster identifier the source system belongs to, for example `prod-cluster-01`.
+
+```json
+{
+  "serviceAttributes": {
+    "environment": "Production",
+    "region": "us-east-1",
+    "deployment": "prod-cluster-01"
+  }
 }
 ```
 

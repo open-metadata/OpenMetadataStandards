@@ -134,7 +134,7 @@ View the complete DashboardService schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/services/dashboardService.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Dashboard Service",
       "description": "This schema defines the Dashboard Service entity, such as Looker and Superset.",
       "type": "object",
@@ -154,7 +154,7 @@ View the complete DashboardService schema in your preferred format:
             "PowerBI", "PowerBIReportServer", "Mode", "CustomDashboard",
             "DomoDashboard", "QuickSight", "QlikSense", "Lightdash",
             "MicroStrategy", "QlikCloud", "Sigma", "ThoughtSpot",
-            "Grafana", "Hex", "Ssrs", "SapS4Hana", "Omni"
+            "Grafana", "Hex", "Ssrs", "Rill", "SapS4Hana", "Omni"
           ]
         },
         "dashboardConnection": {
@@ -186,7 +186,8 @@ View the complete DashboardService schema in your preferred format:
                 {"$ref": "./connections/dashboard/sigmaConnection.json"},
                 {"$ref": "./connections/dashboard/thoughtSpotConnection.json"},
                 {"$ref": "./connections/dashboard/grafanaConnection.json"},
-                {"$ref": "./connections/dashboard/hexConnection.json"}
+                {"$ref": "./connections/dashboard/hexConnection.json"},
+                {"$ref": "./connections/dashboard/rillConnection.json"}
               ]
             }
           },
@@ -286,6 +287,10 @@ View the complete DashboardService schema in your preferred format:
         "followers": {
           "description": "Followers of this entity.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "serviceAttributes": {
+          "description": "Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests.",
+          "$ref": "./serviceAttributes.json"
         },
         "ingestionRunner": {
           "description": "The ingestion agent responsible for executing the ingestion pipeline.",
@@ -439,6 +444,7 @@ View the complete DashboardService schema in your preferred format:
             om:Grafana
             om:Hex
             om:Ssrs
+            om:Rill
             om:SapS4Hana
             om:Omni
         ) .
@@ -751,6 +757,7 @@ View the complete DashboardService schema in your preferred format:
 - `Grafana` - Grafana
 - `Hex` - Hex
 - `Ssrs` - SQL Server Reporting Services
+- `Rill` - Rill
 - `SapS4Hana` - SAP S/4HANA
 - `Omni` - Omni
 
@@ -796,6 +803,7 @@ The connection object contains a `config` property that references the specific 
 - `thoughtSpotConnection.json` - ThoughtSpot connection
 - `grafanaConnection.json` - Grafana connection
 - `hexConnection.json` - Hex connection
+- `rillConnection.json` - Rill connection
 
 **Tableau Example**:
 
@@ -988,6 +996,36 @@ The connection object contains a `config` property that references the specific 
       "displayName": "Jane Smith"
     }
   ]
+}
+```
+
+---
+
+#### `serviceAttributes` (ServiceAttributes)
+**Type**: `object`
+**Required**: No
+**Description**: Deployment attributes of this service: environment, region and deployment. Set once here rather than tagged onto every asset this service ingests. Policy conditions can match on them to control who sees the assets of the service. Defined in `entity/services/serviceAttributes.json`; no additional properties are allowed.
+
+**Properties**:
+
+- `environment` (string enum) - Environment the source system runs in. A closed set; use tags on the service for anything outside it. Allowed values:
+    - `Development` - Development environment
+    - `Staging` - Staging environment
+    - `QA` - Quality assurance environment
+    - `UAT` - User acceptance testing environment
+    - `Production` - Production environment
+    - `Sandbox` - Sandbox environment
+    - `Other` - Any environment not covered by the other values
+- `region` (string) - Geographic region the source system is hosted in, for example `us-east-1` or `europe-west2`.
+- `deployment` (string) - Deployment or cluster identifier the source system belongs to, for example `prod-cluster-01`.
+
+```json
+{
+  "serviceAttributes": {
+    "environment": "Production",
+    "region": "us-east-1",
+    "deployment": "prod-cluster-01"
+  }
 }
 ```
 

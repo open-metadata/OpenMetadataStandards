@@ -188,7 +188,7 @@ View the complete Domain schema in your preferred format:
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/domains/domain.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Domain",
       "description": "A `Domain` represents a business domain that groups related data assets for governance and ownership.",
       "type": "object",

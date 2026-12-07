@@ -164,8 +164,8 @@ View the complete Metric schema in your preferred format:
 
     ```json
     {
-      "$id": "https://open-metadata.org/schema/entity/data/metrics.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$id": "https://open-metadata.org/schema/entity/data/metric.json",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Metric",
       "description": "This schema defines the Metrics entity. `Metrics` are measurements computed from data such as `Monthly Active Users`. Some of the metrics that measures used to determine performance against an objective are called KPIs or Key Performance Indicators, such as `User Retention`.",
       "$comment": "@om-entity-type",
@@ -250,6 +250,84 @@ View the complete Metric schema in your preferred format:
             "QUARTER",
             "YEAR"
           ]
+        },
+        "metricDimension": {
+          "type": "object",
+          "description": "A dimension associated with a metric from a semantic layer.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the dimension."
+            },
+            "fullyQualifiedName": {
+              "description": "Fully qualified name of the dimension, in the format 'metricFQN.dimension.<name>'.",
+              "$ref": "../../type/basic.json#/definitions/fullyQualifiedEntityName"
+            },
+            "type": {
+              "type": "string",
+              "description": "Type of the dimension.",
+              "enum": [
+                "CATEGORICAL",
+                "TIME"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the dimension."
+            },
+            "expression": {
+              "type": "string",
+              "description": "Expression used to compute the dimension."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "metricMeasure": {
+          "type": "object",
+          "description": "A measure associated with a metric from a semantic layer.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the measure."
+            },
+            "fullyQualifiedName": {
+              "description": "Fully qualified name of the measure, in the format 'metricFQN.measure.<name>'.",
+              "$ref": "../../type/basic.json#/definitions/fullyQualifiedEntityName"
+            },
+            "aggregation": {
+              "type": "string",
+              "description": "Aggregation function for the measure (e.g., sum, count, average)."
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the measure."
+            },
+            "expression": {
+              "type": "string",
+              "description": "Expression used to compute the measure."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "metricFilter": {
+          "type": "object",
+          "description": "A filter applied to a metric.",
+          "properties": {
+            "where": {
+              "type": "string",
+              "description": "SQL WHERE clause for the filter."
+            }
+          },
+          "required": [
+            "where"
+          ],
+          "additionalProperties": false
         }
       },
 
@@ -294,8 +372,52 @@ View the complete Metric schema in your preferred format:
           "description": "Metric's granularity.",
           "$ref": "#/definitions/metricGranularity"
         },
+        "dimensions": {
+          "description": "Dimensions associated with this metric from a semantic layer.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/metricDimension"
+          },
+          "default": null
+        },
+        "measures": {
+          "description": "Measures associated with this metric from a semantic layer.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/metricMeasure"
+          },
+          "default": null
+        },
+        "filters": {
+          "description": "Filters applied to this metric.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/metricFilter"
+          },
+          "default": null
+        },
         "relatedMetrics": {
           "description": "Related Metrics.",
+          "$ref": "../../type/entityReferenceList.json"
+        },
+        "parent": {
+          "description": "Parent metric this metric is a variant of. Metric fully qualified names stay flat, so the hierarchy is tracked purely through CONTAINS relationships and reparenting never rewrites the fully qualified name.",
+          "$ref": "../../type/entityReference.json"
+        },
+        "metricGroup": {
+          "description": "Metric Group this metric belongs to, if any. A group organizes metrics for browsing; membership is a relationship, so it is derived on read and never stored on the metric.",
+          "$ref": "../../type/entityReference.json"
+        },
+        "children": {
+          "description": "Immediate child metrics (variants) of this metric.",
+          "$ref": "../../type/entityReferenceList.json"
+        },
+        "childrenCount": {
+          "description": "Count of immediate, non-deleted child metrics. Computed on read and never stored.",
+          "type": "integer"
+        },
+        "assets": {
+          "description": "Data assets (tables, columns, dashboards, etc.) this metric is computed on or applies to. Establishes a first-class metric-to-asset relationship so the metric can be surfaced as context for those assets.",
           "$ref": "../../type/entityReferenceList.json"
         },
         "version": {
@@ -310,6 +432,14 @@ View the complete Metric schema in your preferred format:
           "description": "User who made the update.",
           "type": "string"
         },
+        "createdAt": {
+          "description": "Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata.",
+          "$ref": "../../type/basic.json#/definitions/timestamp"
+        },
+        "createdBy": {
+          "description": "User or Bot who created this entity in OpenMetadata.",
+          "type": "string"
+        },
         "impersonatedBy": {
           "description": "Bot user that performed the action on behalf of the actual user.",
           "$ref": "../../type/basic.json#/definitions/impersonatedBy"
@@ -321,6 +451,11 @@ View the complete Metric schema in your preferred format:
         "owners": {
           "description": "Owners of this metrics.",
           "$ref": "../../type/entityReferenceList.json"
+        },
+        "experts": {
+          "description": "Users who are experts in this Metric.",
+          "$ref": "../../type/entityReferenceList.json",
+          "default": null
         },
         "reviewers": {
           "description": "Reviewers of this Metric.",
@@ -359,6 +494,10 @@ View the complete Metric schema in your preferred format:
           "description": "List of data products this entity is part of.",
           "$ref" : "../../type/entityReferenceList.json"
         },
+        "dataContract": {
+          "description": "Reference to the data contract for this entity.",
+          "$ref": "../../type/entityReference.json"
+        },
         "votes": {
           "description": "Votes on the entity.",
           "$ref": "../../type/votes.json"
@@ -373,6 +512,13 @@ View the complete Metric schema in your preferred format:
         "entityStatus": {
           "description": "Status of the Metric.",
           "$ref": "../../type/status.json"
+        },
+        "provider": {
+          "$ref": "../../type/basic.json#/definitions/providerType"
+        },
+        "derivedFrom": {
+          "description": "Derived: the context memory from which the Memory Agent created this metric (DERIVED_FROM edge, read-only projection).",
+          "$ref": "../../type/entityReference.json"
         }
       },
 
@@ -931,8 +1077,16 @@ View the complete Metric schema in your preferred format:
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `language` | enum | No | Language for expression code: SQL, Java, JavaScript, Python, External |
+| `language` | enum | No | Language of the expression code |
 | `code` | string | No | Code for the metric expression |
+
+**`language` values**:
+
+- `SQL`: The expression is SQL
+- `Java`: The expression is Java code
+- `JavaScript`: The expression is JavaScript code
+- `Python`: The expression is Python code
+- `External`: The expression is defined in an external system
 
 ```json
 {
@@ -973,6 +1127,57 @@ View the complete Metric schema in your preferred format:
 
 ---
 
+#### `measures[]` (MetricMeasure[])
+**Type**: `array` of `object`
+**Required**: No (default: `null`)
+**Description**: Measures associated with the metric from a semantic layer
+
+**MetricMeasure Properties**:
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `name` | string | Yes | Name of the measure |
+| `fullyQualifiedName` | fullyQualifiedEntityName | No | Fully qualified name of the measure, in the format `metricFQN.measure.<name>` |
+| `aggregation` | string | No | Aggregation function for the measure (for example sum, count, average) |
+| `description` | string | No | Description of the measure |
+| `expression` | string | No | Expression used to compute the measure |
+
+```json
+{
+  "measures": [
+    {
+      "name": "active_users",
+      "aggregation": "count"
+    }
+  ]
+}
+```
+
+---
+
+#### `filters[]` (MetricFilter[])
+**Type**: `array` of `object`
+**Required**: No (default: `null`)
+**Description**: Filters applied to the metric
+
+**MetricFilter Properties**:
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `where` | string | Yes | SQL WHERE clause for the filter |
+
+```json
+{
+  "filters": [
+    {
+      "where": "country = 'US'"
+    }
+  ]
+}
+```
+
+---
+
 ### Related Entities
 
 #### `relatedMetrics` (EntityReferenceList)
@@ -1001,6 +1206,95 @@ View the complete Metric schema in your preferred format:
 
 ---
 
+#### `parent` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No
+**Description**: Parent metric this metric is a variant of. Metric fully qualified names stay flat, so the hierarchy is tracked purely through `CONTAINS` relationships and reparenting never rewrites the fully qualified name
+
+```json
+{
+  "parent": {
+    "id": "metric-uuid",
+    "type": "metric",
+    "name": "active_users",
+    "fullyQualifiedName": "Product.ActiveUsers"
+  }
+}
+```
+
+---
+
+#### `children` (EntityReferenceList)
+**Type**: `EntityReferenceList`
+**Required**: No
+**Description**: Immediate child metrics (variants) of this metric
+
+```json
+{
+  "children": [
+    {
+      "id": "metric-uuid-3",
+      "type": "metric",
+      "name": "active_users_us",
+      "fullyQualifiedName": "Product.ActiveUsersUS"
+    }
+  ]
+}
+```
+
+---
+
+#### `childrenCount` (integer)
+**Type**: `integer`
+**Required**: No (computed on read)
+**Description**: Count of immediate, non-deleted child metrics. Computed on read and never stored
+
+```json
+{
+  "childrenCount": 3
+}
+```
+
+---
+
+#### `metricGroup` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No
+**Description**: Metric Group this metric belongs to, if any. A group organizes metrics for browsing; membership is a relationship, so it is derived on read and never stored on the metric. See `entity/data/metricGroup.json`
+
+```json
+{
+  "metricGroup": {
+    "id": "metric-group-uuid",
+    "type": "metricGroup",
+    "name": "Engagement",
+    "fullyQualifiedName": "Engagement"
+  }
+}
+```
+
+---
+
+#### `assets` (EntityReferenceList)
+**Type**: `EntityReferenceList`
+**Required**: No
+**Description**: Data assets (tables, columns, dashboards, etc.) this metric is computed on or applies to. Establishes a first-class metric-to-asset relationship so the metric can be surfaced as context for those assets
+
+```json
+{
+  "assets": [
+    {
+      "id": "table-uuid",
+      "type": "table",
+      "name": "user_activity",
+      "fullyQualifiedName": "warehouse.analytics.public.user_activity"
+    }
+  ]
+}
+```
+
+---
+
 ### Governance Properties
 
 #### `owners` (EntityReferenceList)
@@ -1016,6 +1310,25 @@ View the complete Metric schema in your preferred format:
       "type": "team",
       "name": "product-team",
       "displayName": "Product Team"
+    }
+  ]
+}
+```
+
+---
+
+#### `experts` (EntityReferenceList)
+**Type**: `EntityReferenceList`
+**Required**: No (default: `null`)
+**Description**: Users who are experts in this Metric
+
+```json
+{
+  "experts": [
+    {
+      "id": "user-uuid",
+      "type": "user",
+      "name": "product.analyst"
     }
   ]
 }
@@ -1150,6 +1463,23 @@ View the complete Metric schema in your preferred format:
 
 ---
 
+#### `dataContract` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No
+**Description**: Reference to the data contract for this entity
+
+```json
+{
+  "dataContract": {
+    "id": "data-contract-uuid",
+    "type": "dataContract",
+    "name": "active-users-contract"
+  }
+}
+```
+
+---
+
 #### `votes` (Votes)
 **Type**: `Votes`
 **Required**: No
@@ -1175,7 +1505,43 @@ View the complete Metric schema in your preferred format:
 
 ```json
 {
-  "entityStatus": "Active"
+  "entityStatus": "Approved"
+}
+```
+
+---
+
+#### `provider` (providerType)
+**Type**: `string` enum
+**Required**: No (default: `user`)
+**Description**: Type of provider of the entity
+
+**Allowed Values**:
+
+- `system` - Provided by the system; can only be disabled, not deleted
+- `user` - Created and provided by a user (default)
+- `automation` - Created by an app such as AutoPilot; can be deleted by the user
+
+```json
+{
+  "provider": "user"
+}
+```
+
+---
+
+#### `derivedFrom` (EntityReference)
+**Type**: `object` (EntityReference)
+**Required**: No (read-only)
+**Description**: The context memory from which the Memory Agent created this metric (`DERIVED_FROM` edge, read-only projection)
+
+```json
+{
+  "derivedFrom": {
+    "id": "memory-uuid",
+    "type": "contextMemory",
+    "name": "active-users-memory"
+  }
 }
 ```
 
@@ -1217,6 +1583,32 @@ View the complete Metric schema in your preferred format:
 ```json
 {
   "updatedBy": "product.analyst"
+}
+```
+
+---
+
+#### `createdAt` (timestamp)
+**Type**: `integer` (Unix epoch milliseconds)
+**Required**: No
+**Description**: Timestamp in Unix epoch time milliseconds corresponding to when this entity was created in OpenMetadata
+
+```json
+{
+  "createdAt": 1704153600000
+}
+```
+
+---
+
+#### `createdBy` (string)
+**Type**: `string`
+**Required**: No
+**Description**: User or Bot who created this entity in OpenMetadata
+
+```json
+{
+  "createdBy": "product.analyst"
 }
 ```
 
@@ -1405,7 +1797,7 @@ View the complete Metric schema in your preferred format:
     "upVotes": 15,
     "downVotes": 2
   },
-  "entityStatus": "Active",
+  "entityStatus": "Approved",
   "version": 1.5,
   "updatedAt": 1704240000000,
   "updatedBy": "product.analyst",

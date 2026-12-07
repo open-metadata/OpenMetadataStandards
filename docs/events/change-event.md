@@ -63,11 +63,10 @@ The `eventType` field accepts the following values:
 
 - Entity: `entityCreated`, `entityUpdated`, `entityFieldsChanged`, `entityNoChange`, `entitySoftDeleted`, `entityDeleted`, `entityRestored`
 - Thread and post: `threadCreated`, `threadUpdated`, `postCreated`, `postUpdated`
-- Task: `taskCreated`, `taskUpdated`, `taskResolved`, `taskClosed`
 - Test case: `logicalTestCaseAdded`
-- Suggestion: `suggestionCreated`, `suggestionUpdated`, `suggestionAccepted`, `suggestionRejected`, `suggestionDeleted`
 - User: `userLogin`, `userLogout`
 - Lineage: `entityLineageAdded`, `entityLineageDeleted`, `entityLineageUpdated`
+- Ontology: `ontologyImported`, `ontologyRelationshipTypeUpdated`, `ontologyChangeSetApplied`
 
 ## Change Event Flow
 
@@ -105,7 +104,7 @@ graph LR
     ```json
     {
       "$id": "https://open-metadata.org/schema/type/changeEvent.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "ChangeEvent",
       "description": "This schema defines the change event type to capture the changes to entities. Entities change due to user activity, such as updating description of a dataset, changing ownership, or adding new tags. Entity also changes due to activities at the metadata sources, such as a new dataset was created, a datasets was deleted, or schema of a dataset is modified. When state of entity changes, an event is produced. These events can be used to build apps and bots that respond to the change from activities.",
       "type": "object",

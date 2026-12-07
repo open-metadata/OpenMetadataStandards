@@ -113,7 +113,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/events/webhook.json",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Webhook",
       "description": "This schema defines webhook for receiving events from OpenMetadata.",
       "type": "object",

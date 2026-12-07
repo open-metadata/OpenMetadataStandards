@@ -148,7 +148,7 @@ graph TD
     ```json
     {
       "$id": "https://open-metadata.org/schema/entity/data/table.json#/definitions/tableProfile",
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "title": "Table Profile Definitions",
       "description": "This schema defines the types to capture table and column profile data.",
       "type": "object",
@@ -203,6 +203,9 @@ graph TD
                 "$ref": "#/definitions/customMetricProfile"
               },
               "default": null
+            },
+            "executionSource": {
+              "$ref": "../../type/tableExecutionSource.json"
             }
           },
           "required": ["timestamp"],
@@ -1012,6 +1015,24 @@ Profile for categorical/enum columns with cardinality distribution:
 | **sizeInByte** | Table size in GB | Monitor storage usage |
 | **createDateTime** | When table was created | Audit table age |
 | **customMetrics** | Custom metrics for the table | Business-specific metrics |
+| **executionSource** | Physical table that was profiled (`databaseName`, `schemaName`, `tableName`, optional `shardDate`) | Identify the profiled shard of a `Sharded` table |
+
+**`profileSampleType` allowed values** (default `PERCENTAGE`):
+
+- `PERCENTAGE` - `profileSample` is a percentage of the data
+- `ROWS` - `profileSample` is a number of rows
+
+**`samplingMethodType` allowed values**:
+
+- `BERNOULLI` - Bernoulli (row-level) sampling
+- `SYSTEM` - System (block-level) sampling
+
+**System profile `operation` allowed values**:
+
+- `UPDATE` - Rows updated
+- `INSERT` - Rows inserted
+- `DELETE` - Rows deleted
+- `WRITE` - Rows written
 
 ### Column-Level Metrics
 

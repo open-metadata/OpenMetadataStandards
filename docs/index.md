@@ -24,7 +24,7 @@ Welcome to the official home of OpenMetadata Standards - **unified metadata stan
 
 OpenMetadata Standards is an open-source project that provides **unified metadata standards and schemas** for comprehensive metadata management across the data ecosystem. It delivers:
 
-- **911 JSON Schemas** - Comprehensive schemas covering entities, APIs, configurations, events, and more
+- **1140 JSON Schemas** - Comprehensive schemas covering entities, APIs, configurations, events, and more
 - **RDF Ontologies** - Semantic web standards for linked metadata and knowledge graphs
 - **SHACL Shapes** - Validation constraints for ensuring data quality and compliance
 - **JSON-LD Contexts** - Semantic contexts for interoperability with other systems
@@ -157,7 +157,7 @@ OpenMetadata Standards powers a wide range of metadata management use cases:
 
 ## Schema Statistics
 
-- **Total Schemas**: 911 JSON schemas
+- **Total Schemas**: 1140 JSON schemas
 - **Entity Types**: 100+ entity schemas
 - **Type Definitions**: 200+ reusable type definitions
 - **API Schemas**: 180 request, response, and operation schemas
