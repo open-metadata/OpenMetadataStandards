@@ -50,4 +50,7 @@ Custom properties are defined per deployment, so their definitions and allowed v
 
 1. Run `scripts/check-docs.sh`.
 2. Build the site locally (`mkdocs build`) and check for warnings.
-3. Confirm that every enum value you wrote appears in the source schema, spelled exactly the same.
+3. Run `scripts/check-schema-pages.py <pages you changed>`. It compares each embedded JSON Schema block
+   with its source schema and reports stale or missing properties, enum differences, and enum values
+   that the page text does not describe. Some pages still have older findings; do not add new ones.
+4. Confirm that every enum value you wrote appears in the source schema, spelled exactly the same.
